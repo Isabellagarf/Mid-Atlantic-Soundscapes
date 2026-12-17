@@ -733,15 +733,17 @@ inshore_unknownFullEffort <- ggplot(ALLpulse_medDiels, aes(x= UTC, group= year(U
   scale_fill_manual(values= c("grey", "#00008B"))+
   guides(color= guide_legend(title= "Unknown pulse: chorus presence"))+
   ggtitle("Inshore +/- 1 hour nautical dusk")+
-   theme(axis.title= element_blank(),
+   theme(axis.title.x= element_blank(),
+         axis.title.y= element_blank(),
         axis.text.y= element_text(size= 16),
         axis.text.x= element_blank(),
         legend.title= element_text(size= 18),
         legend.text = element_text(size= 16),
         plot.title = element_text(size= 20, hjust= 0.5),
-        strip.text= element_text(size= 11))+
+        strip.text= element_text(size= 11),
+        legend.position= "bottom")+
   geom_vline(data= onset_dates,
-             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", color= "#00008B")
+             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", linewidth = 1.25, color= "#00008B")
 
 
 plot(inshore_unknownFullEffort)
@@ -1214,7 +1216,7 @@ midshore_unknownFullEffort <- ggplot(ALLpulse_medDiels, aes(x= UTC, group= year(
 #  scale_x_datetime(date_breaks = "3 months", date_labels= "%b %Y", minor_breaks = NULL)+
   scale_x_datetime(date_breaks = "3 months", minor_breaks = NULL)+  
 #  xlab("Date")+
-#  ylab(expression(paste('Median 500Hz Octave Level SPL (db re 1 \u00b5Pa)')))+
+#  ylab(expression(paste('Median 500Hz Octave Level SPL (db re 1 \u00b5Pa)')))  +
     ylim(75, 145)+
   facet_grid(factor(site_label, levels = c('Delaware', 'Maryland', 'Chesapeake 1'))~.,)+
   scale_color_manual(labels= c("Absent","Present"), values= c("grey", "#003087"))+
@@ -1227,9 +1229,11 @@ midshore_unknownFullEffort <- ggplot(ALLpulse_medDiels, aes(x= UTC, group= year(
         legend.title= element_text(size= 18),
         legend.text = element_text(size= 16),
         plot.title = element_text(size= 20, hjust= 0.5),
-        strip.text= element_text(size= 11))+
+        strip.text= element_text(size= 11),
+        legend.position= "bottom")+
   geom_vline(data= onset_dates,
-             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", color= "#00008B")
+             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", linewidth = 1.25, color= "#00008B")
+
 plot(midshore_unknownFullEffort)
 
 #CB03
@@ -1257,16 +1261,18 @@ CB03_unknownFullEffort <- ggplot(CB03pulse_medDiels, aes(x= UTC, group= year(UTC
         legend.title= element_text(size= 18),
         legend.text = element_text(size= 16),
         plot.title = element_text(size= 20, hjust= 0.5),
-        strip.text= element_text(size= 10))+
+        strip.text= element_text(size= 10),
+        legend.position= "bottom")+
   geom_vline(data= onset_dates,
-             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", color= "#00008B") 
+             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", linewidth = 1.25, color= "#00008B") 
 
 plot(CB03_unknownFullEffort)
 
-# unknown_fullEffortPlot <- inshore_unknownFullEffort/midshore_unknownFullEffort/CB03_unknownFullEffort +plot_layout(guides = "collect", axis_titles = "collect", axes= "collect")
+# unknown_fullEffortPlot <- inshore_unknownFullEffort/midshore_unknownFullEffort/CB03_unknownFullEffort 
 
 unknown_fullEffortPlot <- ggarrange(inshore_unknownFullEffort,midshore_unknownFullEffort, CB03_unknownFullEffort, 
-          ncol = 1, nrow = 3, heights = c(1.0, 1.0, .5), common.legend= TRUE, legend= "right")
+          ncol = 1, nrow = 3, heights = c(1.0, 1.0, .5), common.legend= TRUE, legend= "bottom")+plot_layout(axes= "collect_y")
+  
 
  plot(unknown_fullEffortPlot)
  ggsave(here("figs", "unknown_fullEffortPlot.png"), unknown_fullEffortPlot, width= 20, height=10, dpi= 600)
@@ -1595,19 +1601,25 @@ cuskFullEffort <- ggplot(ALLcusk_medDiels, aes(x= UTC, group= year(UTC), y= dt_m
    scale_fill_manual(values= c("grey", "#DB2207"))+
    guides(color= guide_legend(title= "Cusk eel: chorus presence"))+
    ggtitle("Inshore +/- 1 hour sunset")+
-   theme(axis.title= element_text(size= 18),
+   theme(axis.title.x= element_text(size= 18),
+         axis.title.y= element_text(size= 12),
          axis.text.y= element_text(size= 16),
          axis.text.x= element_text(size= 16),
          legend.title= element_text(size= 18),
          legend.text = element_text(size= 16),
          plot.title = element_text(size= 20, hjust= 0.5),
-        strip.text= element_text(size= 14))+
+        strip.text= element_text(size= 12),
+        legend.position= "right")+
   geom_vline(data= onset_dates,
-             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", color= "#DB2207")
+             mapping= aes(xintercept= as.Date(onset)), linetype= "dashed", linewidth= 1.25, color= "#DB2207")
 
 
  plot(cuskFullEffort)
- ggsave(here("figs", "cuskFullEffort.png"), cuskFullEffort, width= 18, height=8, dpi= 600)
+
+ # all_fullEffort_plot <- ggarrange(cuskFullEffort, unknown_fullEffortPlot, 
+ #          ncol = 1, nrow = 2, heights = c(.5, 2.0), legend= "bottom")
+ # all_fullEffort_plot
+ ggsave(here("figs", "cuskFullEffort.png"), cuskFullEffort, width= 18, height=4, dpi= 600)
 
 ```
 #Diel plot- using 15minute-level threshold data
@@ -1993,7 +2005,7 @@ all_incuskEel_minOL$site = factor(all_incuskEel_minOL$site,
                                         labels= c("Delaware", "Maryland", "Chesapeake"))
 all_incuskEel_minOL$UTC_hour = as.POSIXct(strptime(all_incuskEel_minOL$UTC_hour,"%H:%M:%S", tz= "GMT"))
 
-ggplot(all_incuskEel_minOL, aes(x= UTC_hour, y= med_2000, group= site, color= site))+
+all_incuskEel_plot <- ggplot(all_incuskEel_minOL, aes(x= UTC_hour, y= med_2000, group= site, color= site))+
   geom_ribbon(aes(ymin= quant10_2000,
                   ymax= quant90_2000,
                   fill= site, color= site), linetype= 0, linewidth= 0.2, alpha= 0.1)+
@@ -2016,6 +2028,14 @@ ggplot(all_incuskEel_minOL, aes(x= UTC_hour, y= med_2000, group= site, color= si
 
 
 
+# all_diel_plots <- all_incuskEel_plot/unknownPlotDiel +plot_layout(guides = "collect", axis_titles = "collect", axes= "collect")+
+#   ggarrange(ncol = 1, nrow = 1, widths= c(1,2))
+
+
+
+all_diel_plots <- ggarrange(all_incuskEel_plot, unknownPlotDiel, 
+           ncol = 2, nrow = 2, widths= c(4,1))
+all_diel_plots
 ```
 #Chorus onset: unknown pulse
 ```{r}
@@ -3565,7 +3585,7 @@ depth_plot <- ggplot(all_cuskEel_onsetSummary, aes(x= median_month_date, y= dept
 depth_plot
 
 ```
-#Error bar plot" cusk eel peak
+#Error bar plot cusk eel peak
 ```{r}
 #separating dates out
 all_cuskEel_peakDateSummary <- all_cuskEel_peaks %>%
